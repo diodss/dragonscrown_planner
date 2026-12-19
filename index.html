@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dragon's Crown Skill Planner</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <h1>Dragon's Crown <span>Skill Planner</span></h1>
+      <div class="points"><strong id="spent">0</strong> / <span id="maxSp">155</span> SP</div>
+    </div>
+    <div class="top-actions">
+      <button type="button" id="resetBtn" class="ghost">Reset</button>
+      <button type="button" id="linkBtn" class="ghost accent">Copy link</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="class-picker" aria-labelledby="pickerTitle">
+      <div class="picker-heading">
+        <h2 id="pickerTitle">Choose a class</h2>
+        <p>Select a portrait to start a build. Switching clears the current build.</p>
+      </div>
+      <div id="classList" class="class-list"></div>
+    </section>
+
+    <section id="planner" class="planner" hidden>
+      <p id="requirementsNote" class="note"></p>
+
+      <div class="skill-columns">
+        <section class="skill-column class-column" aria-labelledby="className">
+          <div class="divider list-title">
+            <span class="divider-label">
+              <span id="className">Class Skills</span>
+              <span id="classSpent" class="section-spent">0 SP</span>
+            </span>
+          </div>
+          <div id="classSkills" class="skill-list"></div>
+        </section>
+
+        <div class="column-divider" aria-hidden="true"></div>
+
+        <section class="skill-column common-column" aria-labelledby="commonTitle">
+          <div class="divider list-title">
+            <span class="divider-label">
+              <span id="commonTitle">Common Skills</span>
+              <span id="commonSpent" class="section-spent">0 SP</span>
+            </span>
+          </div>
+          <div id="commonSkills" class="skill-list"></div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
